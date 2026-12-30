@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DEBUG BUILDS ONLY. Lives in src/debug/, so the manifest merger never applies it to a
+  release build.
+
+  Android 9 (API 28) blocks cleartext HTTP by default. The debug build talks to
+  http://localhost:3088 (via `adb reverse`), so without this every request fails with
+  "CLEARTEXT communication to localhost not permitted" — which surfaces as a generic
+  "Could not reach the server", exactly the kind of misleading error we've been burned by.
+
+  Scoped to loopback only: localhost for `adb reverse` from a physical device, and
+  10.0.2.2 for the emulator's host alias. Cleartext is NOT permitted to anywhere else,
+  even in debug — a password manager should never send a request in the clear to a real
+  host, however convenient.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

@@ -1,0 +1,3 @@
+<resources>
+    <bool name="passkeys_supported">true</bool>
+</resources>

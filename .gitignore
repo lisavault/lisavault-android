@@ -1,0 +1,45 @@
+# ── Build output (every module, not just the root) ──────────────────────────
+build/
+/app/release/
+/app/debug/
+/app/staging/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# ── Gradle / Kotlin caches ──────────────────────────────────────────────────
+.gradle/
+.kotlin/
+# the wrapper jar must stay in git
+!gradle/wrapper/gradle-wrapper.jar
+
+# ── Machine-specific ────────────────────────────────────────────────────────
+local.properties
+
+# ── Android Studio / IntelliJ ───────────────────────────────────────────────
+.idea/
+*.iml
+captures/
+.navigation/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# ── Signing material — never commit a keystore or its passwords ─────────────
+keystore.properties
+*.jks
+*.keystore
+
+# ── Secrets / service files ─────────────────────────────────────────────────
+.env
+.env.*
+google-services.json
+
+# ── OS and editor noise ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~

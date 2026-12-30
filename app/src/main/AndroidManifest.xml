@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Only to scan a QR code into the authenticator. Asked for on that screen, decoded on
+         the device, nothing recorded or sent. Not required: phones without a camera can
+         still install, and can choose a picture instead. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <application
+        android:name=".LisaVaultApplication"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:label="@string/launcher_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LisaVault">
+        <!-- allowBackup=false is deliberate: the vault must never end up in an
+             automatic cloud backup outside the user's control. -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.LisaVault">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Autofill. API 26+; on older devices the system simply never binds it. -->
+        <!-- Ask Play services to fetch the text reader used by Scan the card when the app is installed. -->
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="ocr" />
+
+        <service
+            android:name=".autofill.LisaVaultAutofillService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/autofill_service" />
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+        </service>
+
+        <!-- Launched from an autofill request when the vault is locked. Excluded from
+             recents so a credential picker can't be resurrected from the task switcher. -->
+        <activity
+            android:name=".autofill.AutofillUnlockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.LisaVault" />
+
+        <!-- "Save this login?" after a login was typed in another app or on a website.
+             Not exported: only our own autofill service can start it. Its own task
+             (empty affinity) so it never opens on top of the main app's screens. -->
+        <activity
+            android:name=".autofill.AutofillSaveActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.LisaVault" />
+
+        <!-- Passkeys (Android 14+). The system binds this only after the user picks
+             LisaVault under Settings > Passwords, passkeys and accounts. Off below
+             Android 14 through the bool. See passkey/LisaVaultCredentialService.kt. -->
+        <service
+            android:name=".passkey.LisaVaultCredentialService"
+            android:enabled="@bool/passkeys_supported"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.credentials.CredentialProviderService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.credentials.provider"
+                android:resource="@xml/credential_provider" />
+        </service>
+
+        <!-- The screen behind every passkey request: unlock, confirm, then answer.
+             Not exported: only the system reaches it, through our own PendingIntents. -->
+        <activity
+            android:name=".passkey.PasskeyActivity"
+            android:enabled="@bool/passkeys_supported"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.LisaVault" />
+    </application>
+</manifest>

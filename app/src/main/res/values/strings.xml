@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LisaVault</string>
+    <!-- The name under the launcher icon ONLY. The debug build overrides it ("LisaVault DEV")
+         so a local build is never mistaken for the Play Store app. Everything a user reads
+         or keeps (the Recovery Kit above all) uses app_name, which never changes. -->
+    <string name="launcher_name">LisaVault</string>
+    <!-- The brand line. Mirrors VITE_BRAND_TAGLINE on the web; keep the two in step. -->
+    <string name="app_tagline">Secure everything. Remember nothing.</string>
+    <!-- Shown under LisaVault in Android's "Passwords, passkeys and accounts" settings. -->
+    <string name="passkey_settings_subtitle">Passkeys in your encrypted vault</string>
+</resources>

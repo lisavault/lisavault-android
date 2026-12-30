@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The LisaVault mark: a shield whose inner form is a keyhole.
+
+  Adaptive-icon foreground. The canvas is 108x108dp but only the central 72x72dp is
+  guaranteed visible — launchers mask the rest into circles, squircles and so on — so
+  the shield is drawn inside roughly 66dp at the centre.
+
+  Vector rather than PNG: one file, sharp at every density, no generated bitmaps to keep
+  in step.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- shield: near-black brand-fg on gold, the same pairing as the web favicon and the
+         extension icon. The keyhole is painted the gold the background has at the centre. -->
+    <path
+        android:fillColor="#07101C"
+        android:pathData="M54,32 L34,40.2 L34,56.1 C34,67.3 42,76.2 54,79.2 C66,76.2 74,67.3 74,56.1 L74,40.2 Z" />
+
+    <!-- keyhole: a bit of data behind a lock -->
+    <path
+        android:fillColor="#F4C351"
+        android:pathData="M54,52 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z" />
+    <path
+        android:fillColor="#F4C351"
+        android:pathData="M51,56 L57,56 L57,68 A3,3 0 0,1 51,68 Z" />
+</vector>

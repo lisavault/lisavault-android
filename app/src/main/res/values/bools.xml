@@ -1,0 +1,5 @@
+<resources>
+    <!-- Passkeys need Android 14. Below that the service is switched off in the manifest,
+         so the system never sees it. values-v34 turns it on. -->
+    <bool name="passkeys_supported">false</bool>
+</resources>
