@@ -29,7 +29,7 @@ git clone https://github.com/lisavault/lisavault-android
 ```
 
 A debug build talks to a server on `http://localhost:3088` (use `adb reverse tcp:3088 tcp:3088`
-from a device). The LisaVault server is not open source.
+from a device).
 
 Release signing reads `app/keystore.properties` (not in this repository) or the
 `BITSAVER_STORE_FILE` / `BITSAVER_STORE_PASSWORD` / `BITSAVER_KEY_ALIAS` / `BITSAVER_KEY_PASSWORD`
